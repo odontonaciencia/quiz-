@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>US Graduate Scholarship Quiz · Odonto na Ciência</title>
+  <meta name="description" content="Find out how qualified you are to study with full tuition and scholarship in a US graduate program. By @odontonaciencia." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark: #085041;
+      --green-mid: #0F6E56;
+      --green: #1D9E75;
+      --green-light: #5DCAA5;
+      --green-pale: #E1F5EE;
+      --amber: #BA7517;
+      --amber-pale: #FAEEDA;
+      --red: #A32D2D;
+      --red-pale: #FCEBEB;
+      --text: #1a1a1a;
+      --text-muted: #6b6b6b;
+      --text-faint: #9a9a9a;
+      --border: #e0e0e0;
+      --border-strong: #c0c0c0;
+      --bg: #fafaf8;
+      --surface: #ffffff;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .page-header {
+      width: 100%;
+      max-width: 640px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2.5rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--green-pale);
+      border: 1.5px solid var(--green-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--green-dark);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .brand-handle {
+      font-size: 12px;
+      color: var(--green);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 640px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+
+    .progress-wrap {
+      margin-bottom: 2rem;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-faint);
+      margin-bottom: 8px;
+    }
+
+    .progress-bg {
+      height: 3px;
+      background: var(--border);
+      border-radius: 2px;
+    }
+
+    .progress-fill {
+      height: 3px;
+      background: var(--green);
+      border-radius: 2px;
+      transition: width 0.4s ease;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--green);
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .question-text {
+      font-family: 'DM Serif Display', serif;
+      font-size: 20px;
+      color: var(--text);
+      line-height: 1.4;
+      margin-bottom: 1.75rem;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 2rem;
+    }
+
+    .opt-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+      line-height: 1.5;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--green);
+      background: var(--green-pale);
+      color: var(--green-dark);
+    }
+
+    .opt-btn.selected {
+      border: 1.5px solid var(--green);
+      background: var(--green-pale);
+      color: var(--green-dark);
+      font-weight: 500;
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 22px;
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .nav-btn:hover { background: var(--bg); color: var(--text); }
+
+    .nav-btn.primary {
+      background: var(--green-mid);
+      border-color: var(--green-mid);
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .nav-btn.primary:hover { background: var(--green-dark); }
+    .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    /* Results */
+    .result-card { width: 100%; max-width: 640px; }
+
+    .score-ring-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0.5rem 0 2rem;
+    }
+
+    .score-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 0.75rem;
+      text-align: center;
+    }
+
+    .result-tier {
+      font-family: 'DM Serif Display', serif;
+      font-size: 26px;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+    }
+
+    .result-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-heading {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-faint);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .breakdown-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .breakdown-name {
+      font-size: 13px;
+      color: var(--text-muted);
+      min-width: 160px;
+    }
+
+    .breakdown-bg {
+      flex: 1;
+      height: 5px;
+      background: var(--border);
+      border-radius: 3px;
+    }
+
+    .breakdown-fill { height: 5px; border-radius: 3px; }
+
+    .breakdown-pct {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      min-width: 34px;
+      text-align: right;
+    }
+
+    .tips {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 1rem;
+    }
+
+    .tip-card {
+      background: var(--bg);
+      border-left: 3px solid var(--green);
+      padding: 14px 16px;
+    }
+
+    .tip-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .tip-body {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .cta-btn {
+      display: block;
+      width: 100%;
+      margin-top: 2rem;
+      background: var(--green-mid);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      color: #fff;
+      text-align: center;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .cta-btn:hover { background: var(--green-dark); }
+
+    .restart-btn {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-size: 13px;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .restart-btn:hover { background: var(--bg); color: var(--text); }
+
+    .footer {
+      margin-top: 2.5rem;
+      font-size: 12px;
+      color: var(--text-faint);
+      text-align: center;
+    }
+
+    .footer a { color: var(--green); text-decoration: none; }
+
+    @media (max-width: 480px) {
+      .card { padding: 1.25rem; }
+      .question-text { font-size: 17px; }
+      .breakdown-name { min-width: 110px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="page-header">
+    <div class="brand">
+      <div class="brand-avatar">ON</div>
+      <div>
+        <div class="brand-name">Odonto na Ciência</div>
+        <div class="brand-handle">@odontonaciencia</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="card" id="quiz-root">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="sect-label"></span>
+        <span id="step-count"></span>
+      </div>
+      <div class="progress-bg"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+    </div>
+    <div class="question-text" id="q-text"></div>
+    <div class="options" id="opts-grid"></div>
+    <div class="nav-row">
+      <button class="nav-btn" id="prev-btn" onclick="prev()" disabled>Back</button>
+      <button class="nav-btn primary" id="next-btn" onclick="next()" disabled>Next</button>
+    </div>
+  </div>
+
+  <div class="result-card" id="result-root" style="display:none"></div>
+
+  <footer class="footer">
+    Made with care by <a href="https://instagram.com/odontonaciencia" target="_blank">@odontonaciencia</a>
+  </footer>
+
+  <script>
+    const questions = [
+      { section: "Academic background", q: "What is your undergraduate GPA (or equivalent)?", opts: [
+        { label: "3.8 – 4.0 (or equivalent distinction / first class)", score: 10 },
+        { label: "3.5 – 3.79 (strong, above average)", score: 8 },
+        { label: "3.0 – 3.49 (good, meets most requirements)", score: 5 },
+        { label: "Below 3.0", score: 2 }
+      ]},
+      { section: "Academic background", q: "Is your bachelor's degree in a field closely related to your intended graduate program?", opts: [
+        { label: "Directly related field (e.g. dentistry, biology, health sciences)", score: 10 },
+        { label: "Somewhat related — adjacent health or science field", score: 6 },
+        { label: "Different field but with strong relevant coursework", score: 4 },
+        { label: "Entirely different field, no relevant coursework", score: 1 }
+      ]},
+      { section: "Dental & science profile", q: "Do you have clinical or research experience in dentistry or oral health sciences?", opts: [
+        { label: "Yes — published research or significant lab/clinical research role", score: 10 },
+        { label: "Yes — involved in a research project or study", score: 7 },
+        { label: "Clinical experience only (practice, not research)", score: 4 },
+        { label: "Little or no research/clinical experience", score: 1 }
+      ]},
+      { section: "Dental & science profile", q: "Do you have a defined research interest within dentistry or oral health?", opts: [
+        { label: "Yes — specific topic (e.g. oral microbiome, dental public health, biomaterials)", score: 10 },
+        { label: "Broad area defined (e.g. pediatric dentistry, oral oncology)", score: 6 },
+        { label: "Still exploring — general interest in dental sciences", score: 3 },
+        { label: "Not yet — unsure of direction", score: 1 }
+      ]},
+      { section: "Dental & science profile", q: "Have you engaged with the dental science community online or academically?", opts: [
+        { label: "Yes — active presence, content creator, or conference speaker/attendee", score: 10 },
+        { label: "Some engagement — occasional posts, attended local events", score: 6 },
+        { label: "Mostly passive — follow the field but don't engage publicly", score: 3 },
+        { label: "No engagement outside of coursework", score: 1 }
+      ]},
+      { section: "English proficiency", q: "What is your English proficiency level?", opts: [
+        { label: "TOEFL 100+ or IELTS 7.5+ (near-native)", score: 10 },
+        { label: "TOEFL 90–99 or IELTS 7.0 (strong)", score: 7 },
+        { label: "TOEFL 79–89 or IELTS 6.5 (meets minimum)", score: 4 },
+        { label: "Below minimum / haven't taken it / English is my native language", score: 2 }
+      ]},
+      { section: "Research & experience", q: "Do you have professional or work experience in your intended field?", opts: [
+        { label: "3+ years of relevant full-time work", score: 10 },
+        { label: "1–3 years of relevant experience", score: 7 },
+        { label: "Internships or part-time relevant work", score: 4 },
+        { label: "No professional experience yet", score: 1 }
+      ]},
+      { section: "Letters of recommendation", q: "How strong are your expected letters of recommendation?", opts: [
+        { label: "From well-known professors/researchers who know my work deeply", score: 10 },
+        { label: "From professors who know me well, though not internationally known", score: 7 },
+        { label: "From professors but with limited personal interaction", score: 4 },
+        { label: "From employers or non-academic contacts only", score: 2 }
+      ]},
+      { section: "Statement of purpose", q: "How clearly can you articulate your research goals and fit with the program?", opts: [
+        { label: "Very clear — specific research question, target faculty, career plan", score: 10 },
+        { label: "Reasonably clear — general research area defined", score: 6 },
+        { label: "Somewhat vague — still exploring interests", score: 3 },
+        { label: "Unsure — haven't thought through it yet", score: 1 }
+      ]},
+      { section: "Funding targets", q: "What type of program are you targeting?", opts: [
+        { label: "PhD program (usually fully funded in US)", score: 10 },
+        { label: "Master's with assistantship/fellowship possibility", score: 6 },
+        { label: "Professional master's (MPH, MSD, etc.)", score: 3 },
+        { label: "Not sure yet", score: 2 }
+      ]},
+      { section: "Funding targets", q: "Are you targeting external scholarship programs (Fulbright, CAPES, CNPq, etc.)?", opts: [
+        { label: "Yes — already researching/applying to multiple programs", score: 10 },
+        { label: "Yes — aware of some programs but still planning", score: 6 },
+        { label: "Only relying on university funding", score: 3 },
+        { label: "Not yet explored external scholarships", score: 1 }
+      ]},
+      { section: "Faculty contact", q: "Have you contacted potential faculty advisors or had any preliminary correspondence?", opts: [
+        { label: "Yes — received positive responses from potential advisors", score: 10 },
+        { label: "Yes — reached out but no response yet", score: 5 },
+        { label: "Planning to reach out soon", score: 3 },
+        { label: "No — haven't contacted anyone", score: 1 }
+      ]},
+      { section: "Application readiness", q: "How prepared are you to apply within the next 6–12 months?", opts: [
+        { label: "Very ready — materials mostly complete", score: 10 },
+        { label: "Somewhat ready — a few key items outstanding", score: 6 },
+        { label: "Early stage — just starting to prepare", score: 3 },
+        { label: "Just exploring options for now", score: 1 }
+      ]}
+    ];
+
+    let current = 0;
+    let answers = new Array(questions.length).fill(null);
+
+    function updateUI() {
+      const q = questions[current];
+      document.getElementById('sect-label').textContent = q.section;
+      document.getElementById('q-text').textContent = q.q;
+      document.getElementById('prog').style.width = ((current / questions.length) * 100) + '%';
+      document.getElementById('step-count').textContent = (current + 1) + ' of ' + questions.length;
+      const grid = document.getElementById('opts-grid');
+      grid.innerHTML = '';
+      q.opts.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn' + (answers[current] === i ? ' selected' : '');
+        btn.textContent = opt.label;
+        btn.onclick = () => selectOpt(i);
+        grid.appendChild(btn);
+      });
+      document.getElementById('prev-btn').disabled = current === 0;
+      const nextBtn = document.getElementById('next-btn');
+      nextBtn.textContent = current === questions.length - 1 ? 'See my results' : 'Next';
+      nextBtn.disabled = answers[current] === null;
+    }
+
+    function selectOpt(i) {
+      answers[current] = i;
+      updateUI();
+      if (current < questions.length - 1) setTimeout(() => next(), 280);
+    }
+
+    function next() {
+      if (answers[current] === null) return;
+      if (current === questions.length - 1) { showResults(); return; }
+      current++;
+      updateUI();
+    }
+
+    function prev() {
+      if (current > 0) { current--; updateUI(); }
+    }
+
+    function showResults() {
+      document.getElementById('quiz-root').style.display = 'none';
+      const res = document.getElementById('result-root');
+      res.style.display = 'block';
+
+      const totalPossible = questions.reduce((s, q) => s + Math.max(...q.opts.map(o => o.score)), 0);
+      const earned = answers.reduce((s, a, i) => s + (a !== null ? questions[i].opts[a].score : 0), 0);
+      const pct = Math.round((earned / totalPossible) * 100);
+
+      const sectionList = [...new Set(questions.map(q => q.section))];
+      const sectionScores = {}, sectionMax = {};
+      sectionList.forEach(s => { sectionScores[s] = 0; sectionMax[s] = 0; });
+      questions.forEach((q, i) => {
+        sectionMax[q.section] += Math.max(...q.opts.map(o => o.score));
+        if (answers[i] !== null) sectionScores[q.section] += q.opts[answers[i]].score;
+      });
+
+      let tier, tierColor, tierDesc, tips;
+      if (pct >= 80) {
+        tier = "Strong candidate"; tierColor = "#0F6E56";
+        tierDesc = "Your profile is highly competitive for a fully-funded US graduate program in dental or oral health sciences. Focus on targeting the right programs, strengthening your personal statement, and applying broadly to maximize your chances.";
+        tips = [
+          { t: "Apply to 8–12 programs", b: "Include a mix of reach, target, and safety schools. Look at programs in oral biology, dental public health, and craniofacial sciences." },
+          { t: "Leverage your online presence", b: "A strong science communicator profile can genuinely impress admissions committees — mention it in your SOP as evidence of your commitment to the field." },
+          { t: "Target Fulbright and CAPES/CNPq", b: "If you're Brazilian, CAPES and CNPq offer full scholarships for PhD programs in the US. Your profile makes you competitive." }
+        ];
+      } else if (pct >= 60) {
+        tier = "Competitive with gaps"; tierColor = "#1D9E75";
+        tierDesc = "You have a solid foundation in the dental sciences but specific areas need strengthening. Targeted improvements over 6–12 months can make full funding very achievable.";
+        tips = [
+          { t: "Sharpen your research focus", b: "Programs like oral biology or dental public health want a very specific research question. Engaging with researchers online helps clarify your niche." },
+          { t: "Build faculty connections", b: "Email US professors whose work aligns with yours — reference their papers and your background. One positive reply can unlock funding." },
+          { t: "Strengthen your English score", b: "TOEFL 95+ opens significantly more doors than the minimum 79. A few months of focused prep makes a real difference." }
+        ];
+      } else if (pct >= 40) {
+        tier = "Needs development"; tierColor = "#BA7517";
+        tierDesc = "You're building the right foundation but key gaps need addressing before applying. A focused 12–18 month plan can transform your profile significantly.";
+        tips = [
+          { t: "Prioritize English proficiency now", b: "This is often the first filter. TOEFL or IELTS preparation should start immediately — achievable with 3–6 months of consistent study." },
+          { t: "Get into a research environment", b: "Even volunteering in a dental research lab at a local university builds the experience US programs look for. Ask your professors directly." },
+          { t: "Use science communication strategically", b: "Your content work is genuinely valuable. Document it, grow it, and frame it as outreach and public health engagement in your application." }
+        ];
+      } else {
+        tier = "Significant groundwork needed"; tierColor = "#A32D2D";
+        tierDesc = "Full scholarship eligibility will require real preparation — but it's entirely achievable with a clear plan. Most of what's missing can be built in 1–2 years.";
+        tips = [
+          { t: "Start with English — today", b: "Without a minimum TOEFL 79 or IELTS 6.5, no application moves forward. This is the first and most actionable step." },
+          { t: "Explore CAPES, CNPq, or Fulbright", b: "If you're from Brazil or Latin America, government scholarship programs for US PhD study are the clearest path to full funding. Research deadlines now." },
+          { t: "Build your profile through content", b: "Growing a recognized dental science platform strengthens your academic identity and can help you get noticed by faculty you want to work with." }
+        ];
+      }
+
+      const circumference = 2 * Math.PI * 60;
+      const dashoffset = circumference - (pct / 100) * circumference;
+
+      const breakdownHTML = sectionList.map(s => {
+        const p = sectionMax[s] > 0 ? Math.round((sectionScores[s] / sectionMax[s]) * 100) : 0;
+        const barColor = p >= 75 ? '#1D9E75' : p >= 50 ? '#BA7517' : '#A32D2D';
+        return `<div class="breakdown-item">
+          <span class="breakdown-name">${s}</span>
+          <div class="breakdown-bg"><div class="breakdown-fill" style="width:${p}%;background:${barColor}"></div></div>
+          <span class="breakdown-pct">${p}%</span>
+        </div>`;
+      }).join('');
+
+      const tipsHTML = tips.map(t => `<div class="tip-card"><div class="tip-title">${t.t}</div><div class="tip-body">${t.b}</div></div>`).join('');
+
+      res.innerHTML = `
+        <div class="card" style="margin-bottom:1rem">
+          <div class="brand" style="display:flex;align-items:center;gap:10px;margin-bottom:1.5rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border)">
+            <div class="brand-avatar">ON</div>
+            <div><div class="brand-name">Odonto na Ciência</div><div class="brand-handle">@odontonaciencia</div></div>
+          </div>
+          <div class="score-ring-wrap">
+            <svg width="150" height="150" viewBox="0 0 150 150">
+              <circle cx="75" cy="75" r="60" fill="none" stroke="#e0e0e0" stroke-width="10"/>
+              <circle cx="75" cy="75" r="60" fill="none" stroke="${tierColor}" stroke-width="10"
+                stroke-dasharray="${circumference.toFixed(1)}" stroke-dashoffset="${dashoffset.toFixed(1)}"
+                stroke-linecap="round" transform="rotate(-90 75 75)"
+                style="transition:stroke-dashoffset 0.9s ease"/>
+              <text x="75" y="70" text-anchor="middle" font-size="30" font-weight="500" fill="${tierColor}" font-family="DM Sans, sans-serif">${pct}%</text>
+              <text x="75" y="90" text-anchor="middle" font-size="12" fill="#9a9a9a" font-family="DM Sans, sans-serif">eligibility score</text>
+            </svg>
+            <div class="score-note">Based on ${questions.length} criteria for fully-funded US graduate programs</div>
+          </div>
+          <div class="result-tier">${tier}</div>
+          <div class="result-desc">${tierDesc}</div>
+          <div class="section-heading">Score by category</div>
+          ${breakdownHTML}
+          <div class="section-heading" style="margin-top:1.75rem">Next steps for you</div>
+          <div class="tips">${tipsHTML}</div>
+          <a class="cta-btn" href="https://instagram.com/odontonaciencia" target="_blank">Follow @odontonaciencia for more</a>
+          <button class="restart-btn" onclick="restartQuiz()">Retake the quiz</button>
+        </div>
+      `;
+    }
+
+    function restartQuiz() {
+      current = 0;
+      answers = new Array(questions.length).fill(null);
+      document.getElementById('result-root').style.display = 'none';
+      document.getElementById('result-root').innerHTML = '';
+      document.getElementById('quiz-root').style.display = 'block';
+      updateUI();
+    }
+
+    updateUI();
+  </script>
+</body>
+</html>
